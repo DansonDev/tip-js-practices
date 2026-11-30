@@ -1,0 +1,13 @@
+
+> tip-practice-08@1.0.0 build
+> vite build --outDir /private/tmp/tip-pr12-preview.84QdcI
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+../../../../../private/tmp/tip-pr12-preview.84QdcI/index.html                   0.42 kB │ gzip:  0.31 kB
+../../../../../private/tmp/tip-pr12-preview.84QdcI/assets/index-D-qtpoMY.css    0.62 kB │ gzip:  0.39 kB
+../../../../../private/tmp/tip-pr12-preview.84QdcI/assets/index-yV9AI8hU.js   236.45 kB │ gzip: 74.26 kB
+✓ built in 309ms

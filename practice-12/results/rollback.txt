@@ -1,0 +1,3 @@
+Внутри reset после RESTART WITH: {"categories":{"last_value":4,"is_called":false},"tasks":{"last_value":35,"is_called":false}}
+После ROLLBACK: {"categories":{"last_value":4,"is_called":true},"tasks":{"last_value":35,"is_called":true}}
+Строки обеих таблиц и состояния обеих sequence совпали со снимком до reset.

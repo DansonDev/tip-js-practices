@@ -1,0 +1,6 @@
+API не запущен: Не задан DATABASE_URL. Создайте .env по образцу .env.example.
+Без DATABASE_URL: код выхода 1
+API не запущен: Не удалось подключиться к PostgreSQL. Проверьте DATABASE_URL и доступность базы.
+При недоступной БД: код выхода 1
+curl: (7) Failed to connect to 127.0.0.1 port 5522 after 0 ms: Couldn't connect to server
+Порт API 5522 остался закрыт.

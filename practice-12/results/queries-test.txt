@@ -1,0 +1,26 @@
+
+> tip-practice-12@1.0.0 check:queries
+> node --test checks/query-builders.test.js checks/store.test.js
+
+✔ escapeLikePattern сохраняет буквальный смысл специальных символов (0.347ms)
+✔ список без фильтров не содержит WHERE и всегда упорядочен (0.562292ms)
+✔ все фильтры используют последовательные параметры (0.169083ms)
+✔ один фильтр q начинается с $1 (0.102583ms)
+✔ UPDATE отображает поля в фиксированном порядке и id передаёт последним (0.122792ms)
+✔ UPDATE одного boolean-поля не теряет false (0.058125ms)
+✔ UPDATE отклоняет пустой или неизвестный набор изменений (0.174625ms)
+✔ ping и категории выполняют фиксированные запросы (0.747625ms)
+✔ getTask не склеивает id с SQL (0.221209ms)
+✔ getTask возвращает null для отсутствующей строки (0.047875ms)
+✔ createTask использует default completed и RETURNING (0.093166ms)
+✔ updateTask и deleteTask учитывают гонку удаления (0.110292ms)
+✔ reset выполняет транзакцию одним client и освобождает его (0.318792ms)
+✔ reset откатывает ошибку и освобождает client (0.255417ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44.150708

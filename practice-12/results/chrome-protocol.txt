@@ -1,0 +1,36 @@
+Chrome/158.0.8127.37 | управление клавиатурой | API http://127.0.0.1:5512/api
+GET /health → 200 {"data":{"status":"ok","database":"connected"}}
+GET /categories → 200 {"data":[{"id":1,"name":"Учёба"},{"id":2,"name":"Проект"},{"id":3,"name":"Организация"}],"meta":{"total":3}}
+GET /tasks → 200
+GET /tasks/4 → 200 {"data":{"id":4,"title":"Подготовить модель задач","completed":false,"priority":"high","categoryId":2}}
+GET /tasks?completed=false&priority=high&categoryId=2&q=%D0%9F%D0%9E%D0%94%D0%93%D0%9E%D0%A2%D0%9E%D0%92%D0%98%D0%A2%D0%AC → 200 {"data":[{"id":4,"title":"Подготовить модель задач","completed":false,"priority":"high","categoryId":2}],"meta":{"total":1,"filters":{"completed":false,"priority":"high","categoryId":2,"q":"ПОДГОТОВИТЬ"}}}
+Восстановление учебного набора | POST /debug/reset 200 | GET /tasks?priority=high 200 | GET /categories 200
+Создание через форму | OPTIONS /tasks 204 | POST /tasks 201 Location=/api/tasks/35 {"title":"ПР12 · сохраняемый приоритет","priority":"high","categoryId":1} | GET /tasks?priority=high 200 | GET /categories 200
+Редактирование через форму | OPTIONS /tasks/35 204 | PATCH /tasks/35 200 {"title":"ПР12 · сохраняемый приоритет","priority":"low","categoryId":1} | GET /tasks?priority=high 200 | GET /categories 200
+Вариант 3: id=35, high 5 → 6 → 5, id входит в low; http://127.0.0.1:5170/
+psql до рестарта | SELECT id, title, priority, completed, category_id FROM public.tasks WHERE id = 35 → 35|ПР12 · сохраняемый приоритет|low|f|1
+PATCH /tasks/35 {"title":"Отклонённая правка","categoryId":999} → 400 {"error":{"code":"VALIDATION_ERROR","message":"Проверьте данные задачи.","details":{"categoryId":"Категория не найдена."}}}
+POST /tasks {"title":"Отклонённое создание","priority":"high","categoryId":999} → 400
+После перезапуска Express: #35 вне high, в low, psql → 35|ПР12 · сохраняемый приоритет|low|f|1
+PATCH /tasks/35 {"completed":true} → 200 {"data":{"id":35,"title":"ПР12 · сохраняемый приоритет","completed":true,"priority":"low","categoryId":1}}
+GET /tasks/35 → 200 {"data":{"id":35,"title":"ПР12 · сохраняемый приоритет","completed":true,"priority":"low","categoryId":1}}
+После второго перезапуска частичный PATCH сохранился в API и PostgreSQL.
+DELETE /tasks/35 → 204
+POST /tasks {"title":"Буквально 50%_готово\\да","priority":"medium","categoryId":2} → 201 Location=/api/tasks/36
+POST /tasks {"title":"Нет совпадения 50AAготовода","priority":"medium","categoryId":2} → 201 Location=/api/tasks/37
+GET /tasks?q=50%25_%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%5C%D0%B4%D0%B0 → 200 {"data":[{"id":36,"title":"Буквально 50%_готово\\да","completed":false,"priority":"medium","categoryId":2}],"meta":{"total":1,"filters":{"completed":null,"priority":null,"categoryId":null,"q":"50%_готово\\да"}}}
+Поиск с %, _ и обратной косой чертой совпал только с буквальным названием.
+GET /health → 503 {"error":{"code":"DATABASE_UNAVAILABLE","message":"База данных временно недоступна."}}
+Health ответил после остановки PostgreSQL, полное действие 110 мс.
+PostgreSQL снова доступна: health 200 connected без перезапуска Express.
+POST /debug/reset → 500 {"error":{"code":"INTERNAL_ERROR","message":"Внутренняя ошибка API."}}
+Контрольный отказ внутри reset: прежние строки и sequence сохранились, внутренний текст в ответе отсутствует.
+Восстановление учебного набора | POST /debug/reset 200 | GET /tasks?priority=high 200 | GET /categories 200
+Создание через форму | OPTIONS /tasks 204 | POST /tasks 201 Location=/api/tasks/35 {"title":"ПР12 · вариант в preview","priority":"high","categoryId":1} | GET /tasks?priority=high 200 | GET /categories 200
+Редактирование через форму | OPTIONS /tasks/35 204 | PATCH /tasks/35 200 {"title":"ПР12 · вариант в preview","priority":"low","categoryId":1} | GET /tasks?priority=high 200 | GET /categories 200
+Вариант 3: id=35, high 5 → 6 → 5, id входит в low; http://127.0.0.1:4170/
+После перезапуска API в preview запись #35 видна в low и отсутствует в high; SQL подтвердил low.
+Удаление в preview | DELETE /tasks/35 204 | GET /tasks?priority=low 200 | GET /categories 200
+POST /debug/reset → 200 {"data":{"reset":true,"total":12}}
+После reset SQL подтверждает 3 категории и 12 задач.
+Сценарии ПР12 завершены.

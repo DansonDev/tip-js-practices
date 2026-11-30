@@ -1,0 +1,128 @@
+POST http://127.0.0.1:5512/api/tasks
+HTTP/1.1 201 Created
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Location: /api/tasks/35
+Content-Type: application/json; charset=utf-8
+Content-Length: 127
+Date: Mon, 30 Nov 2026 14:31:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"data":{"id":35,"title":"Проверить сервер через curl","completed":false,"priority":"high","categoryId":2}}
+
+PATCH http://127.0.0.1:5512/api/tasks/35
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 126
+Date: Mon, 30 Nov 2026 14:31:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"data":{"id":35,"title":"Проверить сервер через curl","completed":true,"priority":"high","categoryId":2}}
+
+PATCH http://127.0.0.1:5512/api/tasks/35
+HTTP/1.1 400 Bad Request
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 162
+Date: Mon, 30 Nov 2026 14:31:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":{"code":"VALIDATION_ERROR","message":"Проверьте данные задачи.","details":{"categoryId":"Категория не найдена."}}}
+
+GET http://127.0.0.1:5512/api/tasks/35
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 126
+Date: Mon, 30 Nov 2026 14:31:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"data":{"id":35,"title":"Проверить сервер через curl","completed":true,"priority":"high","categoryId":2}}
+
+Перезапуск Express
+
+GET http://127.0.0.1:5512/api/tasks/35
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 126
+Date: Mon, 30 Nov 2026 14:31:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"data":{"id":35,"title":"Проверить сервер через curl","completed":true,"priority":"high","categoryId":2}}
+
+DELETE http://127.0.0.1:5512/api/tasks/35
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Date: Mon, 30 Nov 2026 14:31:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+
+GET http://127.0.0.1:5512/api/tasks/35
+HTTP/1.1 404 Not Found
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 101
+Date: Mon, 30 Nov 2026 14:31:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":{"code":"TASK_NOT_FOUND","message":"Задача не найдена.","details":{"id":35}}}
+
+POST http://127.0.0.1:5512/api/debug/reset
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
+Access-Control-Expose-Headers: Location
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 34
+Date: Mon, 30 Nov 2026 14:31:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"data":{"reset":true,"total":12}}

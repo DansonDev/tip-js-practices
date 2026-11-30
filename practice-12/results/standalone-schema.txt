@@ -1,0 +1,15 @@
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+INSERT 0 3
+INSERT 0 12
+DO
+ categories | tasks
+------------+-------
+          3 |    12
+(1 row)
+
+ last_value | is_called
+------------+-----------
+         35 | f
+(1 row)
