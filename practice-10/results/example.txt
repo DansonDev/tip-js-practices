@@ -1,0 +1,10 @@
+
+> tip-practice-10@1.0.0 example
+> node examples/patch.js
+
+{
+  book: { id: 7, title: 'Алгоритмы', available: true },
+  changes: { title: 'Алгоритмы и структуры данных' },
+  updated: { id: 7, title: 'Алгоритмы и структуры данных', available: true }
+}
+Непереданное поле available сохранено: true

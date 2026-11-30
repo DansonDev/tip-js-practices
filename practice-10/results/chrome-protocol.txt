@@ -1,0 +1,29 @@
+Chrome/158.0.8127.37 | управление клавиатурой | API http://127.0.0.1:5510/api
+GET /health → 200 {"data":{"status":"ok"}}
+GET /categories → 200 {"data":[{"id":1,"name":"Учёба"},{"id":2,"name":"Проект"},{"id":3,"name":"Организация"}],"meta":{"total":3}}
+Восстановление учебного набора | POST /debug/reset 200 | GET /tasks?priority=high 200 | GET /categories 200
+Создание через форму | OPTIONS /tasks 204 | POST /tasks 201 Location=/api/tasks/35 {"title":"ПР10 · проверка приоритета","priority":"high","categoryId":1} | GET /tasks?priority=high 200 | GET /categories 200
+Редактирование через форму | OPTIONS /tasks/35 204 | PATCH /tasks/35 200 {"title":"ПР10 · проверка приоритета","priority":"low","categoryId":1} | GET /tasks?priority=high 200 | GET /categories 200
+Вариант 3: id=35, high 5 → 6 → 5, id входит в low; http://127.0.0.1:5170/
+PATCH /tasks/35 {"title":"Частичное изменение","categoryId":999} → 400 {"error":{"code":"VALIDATION_ERROR","message":"Данные не прошли проверку.","details":{"categoryId":"Укажите числовой id существующей категории."}}}
+Перезагрузка страницы: запись #35 сохранилась.
+Смена статуса под фильтром «В работе» | PATCH /tasks/35 200 {"completed":true} | GET /tasks?completed=false&priority=low 200 | GET /categories 200
+Редактирование через форму | PATCH /tasks/35 200 {"title":"ПР10 · выполненная задача","priority":"low","categoryId":1} | GET /tasks?completed=true&priority=low 200 | GET /categories 200
+Отказ от удаления: DELETE отсутствует.
+Подтверждение удаления | DELETE /tasks/35 204 | GET /tasks?completed=true&priority=low 200 | GET /categories 200
+Создание через форму | POST /tasks 201 Location=/api/tasks/36 {"title":"<strong>Буквальное название</strong>","priority":"low","categoryId":1} | GET /tasks?completed=true&priority=low 200 | GET /categories 200
+После удаления #35 получен #36; HTML-теги отображены как текст.
+Два Enter при медленной сети | POST /tasks 201 Location=/api/tasks/37 {"title":"ПР10 · двойное сохранение","priority":"medium","categoryId":1} | GET /tasks?priority=low 200 | GET /categories 200
+Удаление в другой вкладке | OPTIONS /tasks/36 204 | DELETE /tasks/36 204 | GET /tasks?priority=low 200 | GET /categories 200
+PATCH после удаления из другой вкладки: 404, черновик сохранён.
+После остановки API: ошибка записи, черновик остался и кнопка разблокирована.
+После перезапуска API: 12 исходных задач, созданных в прежнем процессе нет.
+Chrome заблокировал GET /categories после POST 201. Успех записи и ошибка чтения показаны одновременно, дубликатов нет.
+Восстановление учебного набора | POST /debug/reset 200 | GET /tasks?priority=high 200 | GET /categories 200
+Создание через форму | OPTIONS /tasks 204 | POST /tasks 201 Location=/api/tasks/35 {"title":"ПР10 · вариант в preview","priority":"high","categoryId":1} | GET /tasks?priority=high 200 | GET /categories 200
+Редактирование через форму | OPTIONS /tasks/35 204 | PATCH /tasks/35 200 {"title":"ПР10 · вариант в preview","priority":"low","categoryId":1} | GET /tasks?priority=high 200 | GET /categories 200
+Вариант 3: id=35, high 5 → 6 → 5, id входит в low; http://127.0.0.1:4170/
+Удаление в preview | DELETE /tasks/35 204 | GET /tasks?priority=low 200 | GET /categories 200
+Восстановление учебного набора | POST /debug/reset 200 | GET /tasks?priority=low 200 | GET /categories 200
+Быстрая смена поиска при задержке: GET q=Promise отменён; в списке только «Провести рефакторинг клиента».
+Сценарии ПР10 завершены.
