@@ -1,0 +1,17 @@
+BEGIN
+ id | completed
+----+-----------
+  4 | f
+(1 row)
+
+ id | completed
+----+-----------
+  4 | t
+(1 row)
+
+UPDATE 1
+ROLLBACK
+ id | completed
+----+-----------
+  4 | f
+(1 row)
