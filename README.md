@@ -25,6 +25,7 @@
 10. [Express, операции записи и подключение React-клиента](practice-10/README.md).
 11. [PostgreSQL, схема базы и SQL-запросы](practice-11/README.md).
 12. [Подключение Express API к PostgreSQL](practice-12/README.md).
+13. [Автоматизированное тестирование и проверка качества](practice-13/README.md).
 
 Источник заданий: [adyshkins/TIP-JS](https://github.com/adyshkins/TIP-JS), редакция `37fd64e6f09e728e60e6304d50eda07c398bbd1c` от момента выполнения 19 октября 2026 года.
 
