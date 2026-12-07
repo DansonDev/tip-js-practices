@@ -1,0 +1,67 @@
+name: Quality PR14
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'practice-14/**'
+      - '.github/workflows/quality.yml'
+  pull_request:
+    paths:
+      - 'practice-14/**'
+      - '.github/workflows/quality.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: practice-14
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: tip_tasks_test
+          POSTGRES_USER: tip_app
+          POSTGRES_PASSWORD: tip_password
+        options: >-
+          --health-cmd "pg_isready -U tip_app -d tip_tasks_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+        ports:
+          - 5432:5432
+    env:
+      DATABASE_URL: postgresql://tip_app:tip_password@127.0.0.1:5432/tip_tasks_test
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: practice-14/package-lock.json
+      - run: npm ci
+      - run: npm run release:check
+      - run: docker build --tag tip-pr14:${{ github.sha }} .
+      - name: Smoke and persistence with Compose
+        env:
+          COMPOSE_PROJECT_NAME: tip-pr14-ci
+          POSTGRES_PASSWORD: tip_compose_password
+        run: |
+          trap 'docker compose down' EXIT
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 120
+          npm run smoke
+          docker compose exec -T api node -e "const fs = require('node:fs'); if (process.getuid() === 0 || fs.existsSync('.env') || fs.existsSync('node_modules/eslint')) process.exit(1)"
+          created=$(curl -fsS http://127.0.0.1:5505/api/tasks \
+            -H 'Content-Type: application/json' \
+            -d '{"title":"CI persistence","priority":"low","categoryId":1}')
+          task_id=$(node -pe 'JSON.parse(process.argv[1]).data.id' "$created")
+          docker compose restart api
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:5505/health/ready
+          saved=$(curl -fsS "http://127.0.0.1:5505/api/tasks/$task_id")
+          node -e 'require("node:assert/strict").equal(JSON.parse(process.argv[1]).data.title, "CI persistence")' "$saved"

@@ -1,0 +1,12 @@
+До переключений: live 200, ready 200, version 1.0.0, X-Request-Id присутствует.
+
+> tip-practice-14@1.0.0 smoke
+> node --env-file-if-exists=.env tools/smoke.mjs
+
+.env not found. Continuing without it.
+Smoke-проверка http://127.0.0.1:55514 завершена успешно.
+POST 201, PATCH 200, неверная категория 400. После отказа задача неизменна.
+SIGTERM: код 0. После запуска сохранились id, заголовок и приоритет задачи.
+После остановки БД: live 200, ready 503. После запуска БД: ready 200 без перезапуска API.
+DELETE 204. SIGINT: код 0. Для обоих сигналов найдено shutdown_complete.
+Вариант 5: slow_request warn, durationMs=1.70 >= thresholdMs=1. Request id совпал с http_request. Query string отсутствует в журнале.

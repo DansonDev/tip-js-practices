@@ -1,0 +1,6 @@
+docker compose config --quiet: код 0.
+
+docker compose up --build -d: код 1.
+Образ postgres:17-alpine не получен из registry-1.docker.io: TLS handshake timeout.
+Отдельная загрузка node:24-alpine завершилась тем же таймаутом.
+Контейнерный smoke локально не запускался.
